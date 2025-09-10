@@ -1,0 +1,21 @@
+CREATE DATABASE detective_db;
+USE detective_db;
+
+-- Таблица клиентов
+CREATE TABLE clients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    phone VARCHAR(50),
+    email VARCHAR(100)
+);
+
+-- Таблица услуг
+CREATE TABLE services (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    client_id INT NOT NULL,
+    service_name VARCHAR(255) NOT NULL,
+    cost DECIMAL(10,2) NOT NULL,
+    service_date DATE NOT NULL,
+    paid BOOLEAN DEFAULT 0,
+    FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE
+);

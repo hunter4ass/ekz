@@ -1,0 +1,22 @@
+CREATE DATABASE bookstore_db;
+USE bookstore_db;
+
+-- Таблица книг
+CREATE TABLE books (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    author VARCHAR(255) NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    publisher VARCHAR(255) NOT NULL,
+    publish_year YEAR NOT NULL,
+    price DECIMAL(10,2) NOT NULL
+);
+
+-- Таблица заявок покупателей
+CREATE TABLE requests (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    phone VARCHAR(50) NOT NULL,
+    desired_author VARCHAR(255) NOT NULL,
+    desired_title VARCHAR(255) NOT NULL,
+    notified BOOLEAN DEFAULT 0
+);

@@ -1,0 +1,22 @@
+CREATE DATABASE museum_db;
+USE museum_db;
+
+-- Таблица экспонатов
+CREATE TABLE exhibits (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    author VARCHAR(255),
+    year_created YEAR,
+    category VARCHAR(100),
+    cost DECIMAL(10,2),
+    in_stock BOOLEAN DEFAULT 1
+);
+
+-- Таблица инвентаризации
+CREATE TABLE inventory (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    exhibit_id INT NOT NULL,
+    checked_date DATE NOT NULL,
+    present BOOLEAN NOT NULL,
+    FOREIGN KEY (exhibit_id) REFERENCES exhibits(id) ON DELETE CASCADE
+);

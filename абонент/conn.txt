@@ -1,0 +1,21 @@
+CREATE DATABASE ats_db;
+USE ats_db;
+
+-- Таблица абонентов
+CREATE TABLE subscribers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    phone VARCHAR(50) NOT NULL,
+    monthly_fee DECIMAL(10,2) DEFAULT 300.00,  -- абонентская плата
+    balance DECIMAL(10,2) DEFAULT 0            -- текущий долг (задолженность)
+);
+
+-- Таблица звонков
+CREATE TABLE calls (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    subscriber_id INT NOT NULL,
+    call_date DATETIME NOT NULL,
+    duration INT NOT NULL,                       -- длительность в минутах
+    cost DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (subscriber_id) REFERENCES subscribers(id) ON DELETE CASCADE
+);

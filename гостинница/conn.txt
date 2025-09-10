@@ -1,0 +1,21 @@
+CREATE DATABASE hotel_db;
+USE hotel_db;
+
+-- Таблица номеров
+CREATE TABLE rooms (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    room_number INT NOT NULL,
+    capacity INT NOT NULL,
+    occupied INT DEFAULT 0  -- текущее количество гостей
+);
+
+-- Таблица проживающих
+CREATE TABLE guests (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    phone VARCHAR(50),
+    room_id INT,
+    checkin DATETIME NOT NULL,
+    checkout DATETIME DEFAULT NULL,
+    FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE SET NULL
+);

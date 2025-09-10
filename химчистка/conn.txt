@@ -1,0 +1,12 @@
+CREATE DATABASE dry_cleaning_db;
+USE dry_cleaning_db;
+
+CREATE TABLE orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    owner VARCHAR(255) NOT NULL,       -- ФИО владельца
+    item_desc VARCHAR(255) NOT NULL,   -- описание изделия
+    service_type VARCHAR(255) NOT NULL,-- вид услуги
+    receive_date DATE NOT NULL,        -- дата приёма заказа
+    price DECIMAL(10,2) NOT NULL,      -- стоимость
+    status ENUM('Принят','Готов') DEFAULT 'Принят'
+);
